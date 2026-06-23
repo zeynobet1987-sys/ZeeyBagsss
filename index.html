@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeyBags — Çanta Koleksiyonu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --plum:    #3D1A5C;
+      --violet:  #6B35A8;
+      --lavender:#9B6DD1;
+      --lilac:   #C9A8E8;
+      --mist:    #EDE0FA;
+      --cream:   #FAF7FF;
+      --gold:    #EDE0FA;
+      --text:    #1C0A2E;
+      --muted:   #7A6690;
+      --white:   #FFFFFF;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'DM Sans',sans-serif; background:var(--cream); color:var(--text); min-height:100vh; }
+
+    /* ── HEADER ── */
+    header { background:var(--plum); padding:0 2rem; display:flex; align-items:center; justify-content:space-between; height:70px; position:sticky; top:0; z-index:200; }
+    .logo { font-family:'Playfair Display',serif; font-size:26px; color:var(--white); letter-spacing:2px; }
+    .logo span { color:var(--lilac); font-style:italic; }
+    .header-actions { display:flex; align-items:center; gap:10px; }
+    .icon-btn { background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); color:var(--white); border-radius:10px; padding:8px 14px; cursor:pointer; font-size:13px; display:flex; align-items:center; gap:6px; transition:background 0.2s; font-family:'DM Sans',sans-serif; }
+    .icon-btn:hover { background:rgba(255,255,255,0.2); }
+    .icon-btn .count { background:var(--gold); color:var(--plum); border-radius:999px; width:20px; height:20px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+
+    /* ── HERO ── */
+    .hero { background:linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)),url("https://www.uruncekimi.com.tr/wp-content/uploads/2016/05/canta-fotograf-cekimi-1.jpg"); background-size:cover; background-position:center; padding:4rem 2rem 3rem; text-align:center; position:relative; overflow:hidden; }
+    .hero::before { content:''; position:absolute; top:-60px; right:-60px; width:280px; height:280px; border-radius:50%; background:rgba(201,168,232,0.12); }
+    .hero::after { content:''; position:absolute; bottom:-80px; left:-40px; width:220px; height:220px; border-radius:50%; background:rgba(255,255,255,0.06); }
+    .hero-eyebrow { font-size:12px; letter-spacing:4px; color:var(--lilac); text-transform:uppercase; margin-bottom:12px; }
+    .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(32px,6vw,56px); color:var(--white); line-height:1.2; margin-bottom:12px; }
+    .hero h1 em { color:var(--lilac); font-style:italic; }
+    .hero p { color:rgba(255,255,255,0.7); font-size:15px; max-width:480px; margin:0 auto 28px; line-height:1.7; }
+    .hero-btn { display:inline-block; background:var(--white); color:var(--plum); padding:13px 36px; border-radius:999px; font-size:14px; font-weight:500; cursor:pointer; border:none; font-family:'DM Sans',sans-serif; letter-spacing:0.5px; transition:transform 0.2s,box-shadow 0.2s; }
+    .hero-btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,0.2); }
+
+    /* ── FİLTRE BARI ── */
+    .filter-bar { background:var(--white); border-bottom:1px solid var(--mist); padding:0.85rem 2rem; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    .filter-label { font-size:12px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; margin-right:4px; }
+    .f-btn { border:1.5px solid var(--lilac); border-radius:999px; padding:5px 18px; font-size:13px; cursor:pointer; background:transparent; color:var(--violet); font-family:'DM Sans',sans-serif; transition:all 0.2s; }
+    .f-btn:hover { background:var(--mist); }
+    .f-btn.active { background:var(--violet); color:var(--white); border-color:var(--violet); }
+    #searchInput { padding:10px; border:1px solid #ccc; border-radius:10px; outline:none; font-size:14px; }
+    .filter-select { padding:7px 14px; border:1.5px solid var(--lilac); border-radius:999px; font-size:13px; color:var(--violet); background:var(--white); font-family:'DM Sans',sans-serif; cursor:pointer; outline:none; }
+    .price-filter { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); }
+    .price-filter input[type="range"] { accent-color:var(--violet); cursor:pointer; width:130px; }
+    .price-filter .price-val { color:var(--violet); font-weight:500; white-space:nowrap; min-width:110px; }
+
+    /* ── LAYOUT ── */
+    .layout { display:grid; grid-template-columns:1fr 340px; gap:0; max-width:1300px; margin:0 auto; }
+    .products-area { padding:2rem; }
+    .section-title { font-family:'Playfair Display',serif; font-size:20px; color:var(--plum); margin-bottom:1.5rem; display:flex; align-items:center; justify-content:space-between; }
+    .section-title span { font-family:'DM Sans',sans-serif; font-size:13px; color:var(--muted); font-weight:400; }
+    .product-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:20px; }
+
+    /* ── ÜRÜN KARTI ── */
+    .product-card { background:var(--white); border-radius:16px; overflow:hidden; border:1px solid var(--mist); transition:transform 0.25s,box-shadow 0.25s; position:relative; }
+    .product-card:hover { transform:translateY(-5px); box-shadow:0 16px 40px rgba(61,26,92,0.12); }
+    .product-card.compare-selected { border:2px solid var(--violet); }
+    .fav-btn { position:absolute; top:10px; right:10px; width:34px; height:34px; border-radius:50%; background:var(--white); border:1.5px solid var(--lilac); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:16px; z-index:2; transition:all 0.2s; }
+    .fav-btn:hover { background:var(--mist); }
+    .fav-btn.active { background:#fce4ec; border-color:#e91e63; }
+    .badge-discount { position:absolute; top:10px; left:10px; background:var(--plum); color:var(--lilac); font-size:11px; font-weight:500; padding:3px 10px; border-radius:999px; z-index:2; letter-spacing:0.5px; }
+
+    /* ── YENİ: Karşılaştır butonu ── */
+    .compare-btn { position:absolute; bottom:10px; left:10px; background:rgba(107,53,168,0.85); color:#fff; border:none; border-radius:999px; font-size:11px; padding:4px 10px; cursor:pointer; z-index:3; font-family:'DM Sans',sans-serif; transition:background 0.2s; opacity:0; }
+    .product-card:hover .compare-btn { opacity:1; }
+    .compare-btn.active { background:#e91e63; opacity:1; }
+
+    .product-img { width:100%; aspect-ratio:1/1; background:var(--mist); display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative; cursor:pointer; }
+    .product-img img { width:100%; height:100%; object-fit:cover; display:block; }
+    .product-img .no-img { display:flex; flex-direction:column; align-items:center; gap:8px; color:var(--muted); }
+    .product-img .no-img .bag-icon { font-size:52px; opacity:0.4; }
+    .zoom-btn { position:absolute; bottom:10px; right:10px; width:32px; height:32px; border-radius:50%; background:rgba(61,26,92,0.75); color:#fff; border:none; display:flex; align-items:center; justify-content:center; font-size:15px; cursor:pointer; opacity:0; transition:opacity 0.2s,background 0.2s; z-index:2; }
+    .product-card:hover .zoom-btn { opacity:1; }
+    .zoom-btn:hover { background:var(--violet); }
+    .product-body { padding:14px; }
+    .product-cat { font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--lavender); margin-bottom:4px; }
+    .product-name { font-family:'Playfair Display',serif; font-size:15px; color:var(--plum); margin-bottom:6px; line-height:1.3; }
+    .price-row { display:flex; align-items:baseline; gap:8px; margin-bottom:12px; }
+    .price-now { font-size:17px; font-weight:500; color:var(--violet); }
+    .price-old { font-size:12px; color:#bbb; text-decoration:line-through; }
+    .add-btn { width:100%; background:var(--plum); color:var(--white); border:none; border-radius:10px; padding:9px; font-size:13px; cursor:pointer; font-family:'DM Sans',sans-serif; transition:background 0.2s; display:flex; align-items:center; justify-content:center; gap:6px; }
+    .add-btn:hover { background:var(--violet); }
+    .add-btn.in-cart { background:var(--mist); color:var(--violet); border:1px solid var(--lilac); }
+    .add-btn.disabled,.add-btn:disabled { background:#D8D2E0; color:#9C8FAE; cursor:not-allowed; }
+
+    /* ── RATING & STOK ── */
+    :root { --star-color:#E3A21A; }
+    .product-rating { display:flex; align-items:baseline; gap:6px; margin-bottom:6px; font-size:12px; }
+    .product-rating .stars { color:var(--star-color); letter-spacing:1px; font-size:13px; }
+    .product-rating .rating-num { color:var(--muted); font-size:11.5px; }
+    .product-rating .rating-count { color:var(--muted); font-size:11px; }
+    .stock-note { font-size:11.5px; margin-bottom:8px; display:flex; align-items:center; gap:4px; font-weight:500; }
+    .stock-note.low { color:#C9740A; }
+    .stock-note.out { color:#C0392B; }
+
+    /* ── YAN PANEL ── */
+    .side-panel { border-left:1px solid var(--mist); padding:2rem 1.5rem; display:flex; flex-direction:column; gap:2rem; background:var(--white); }
+    .panel-title { font-family:'Playfair Display',serif; font-size:17px; color:var(--plum); }
+    .panel-badge { background:var(--mist); color:var(--violet); border-radius:999px; font-size:12px; font-weight:500; padding:2px 10px; }
+    .tabs { display:flex; border-bottom:2px solid var(--mist); margin-bottom:1.25rem; }
+    .tab { flex:1; padding:10px 0; font-size:14px; cursor:pointer; background:none; border:none; color:var(--muted); font-family:'DM Sans',sans-serif; border-bottom:2px solid transparent; margin-bottom:-2px; transition:all 0.2s; }
+    .tab.active { color:var(--plum); border-bottom-color:var(--violet); font-weight:500; }
+    .tab-panel { display:none; }
+    .tab-panel.active { display:block; }
+
+    /* ── SEPET ── */
+    .cart-item { display:flex; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--mist); }
+    .cart-item:last-of-type { border-bottom:none; }
+    .ci-thumb { width:52px; height:52px; border-radius:10px; background:var(--mist); display:flex; align-items:center; justify-content:center; font-size:24px; overflow:hidden; flex-shrink:0; }
+    .ci-thumb img { width:100%; height:100%; object-fit:cover; border-radius:10px; }
+    .ci-info { flex:1; }
+    .ci-name { font-size:13px; font-weight:500; color:var(--plum); margin-bottom:3px; }
+    .ci-price { font-size:13px; color:var(--lavender); }
+    .ci-qty { display:flex; align-items:center; gap:6px; }
+    .qty-btn { width:26px; height:26px; border-radius:8px; border:1.5px solid var(--lilac); background:transparent; color:var(--violet); cursor:pointer; font-size:16px; display:flex; align-items:center; justify-content:center; transition:all 0.15s; }
+    .qty-btn:hover { background:var(--mist); }
+    .qty-num { font-size:14px; min-width:20px; text-align:center; color:var(--plum); }
+    .ci-subtotal { font-size:13px; font-weight:500; color:var(--plum); min-width:56px; text-align:right; }
+    .empty-state { text-align:center; padding:2rem 1rem; color:var(--muted); }
+    .empty-state .empty-icon { font-size:40px; margin-bottom:10px; opacity:0.4; }
+    .empty-state p { font-size:13px; line-height:1.6; }
+
+    /* ── YENİ: Kupon Kodu ── */
+    .coupon-area { margin-top:10px; }
+    .coupon-row { display:flex; gap:6px; }
+    .coupon-input { flex:1; padding:8px 12px; border:1.5px solid var(--lilac); border-radius:10px; font-size:13px; font-family:'DM Sans',sans-serif; outline:none; color:var(--text); background:var(--white); }
+    .coupon-input:focus { border-color:var(--violet); }
+    .coupon-apply-btn { background:var(--violet); color:#fff; border:none; border-radius:10px; padding:8px 14px; font-size:13px; cursor:pointer; font-family:'DM Sans',sans-serif; transition:background 0.2s; white-space:nowrap; }
+    .coupon-apply-btn:hover { background:var(--plum); }
+    .coupon-msg { font-size:12px; margin-top:6px; }
+    .coupon-msg.ok { color:#2e7d32; }
+    .coupon-msg.err { color:#c62828; }
+    .coupon-active-badge { display:inline-flex; align-items:center; gap:6px; background:#e8f5e9; color:#2e7d32; border-radius:999px; font-size:12px; padding:4px 12px; margin-bottom:8px; }
+    .coupon-remove { background:none; border:none; cursor:pointer; color:#2e7d32; font-size:14px; line-height:1; }
+
+    /* ── Sepet özeti ── */
+    .cart-summary { border-top:1px solid var(--mist); padding-top:1rem; margin-top:0.5rem; }
+    .summary-row { display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px; color:var(--muted); }
+    .summary-row.discount { color:#2e7d32; font-weight:500; }
+    .summary-total { display:flex; justify-content:space-between; font-size:16px; font-weight:500; color:var(--plum); margin-top:10px; padding-top:10px; border-top:1px dashed var(--lilac); }
+    .checkout-btn { width:100%; background:var(--violet); color:var(--white); border:none; border-radius:12px; padding:13px; font-size:14px; cursor:pointer; font-family:'DM Sans',sans-serif; margin-top:14px; transition:background 0.2s,transform 0.2s; }
+    .checkout-btn:hover { background:var(--plum); transform:translateY(-1px); }
+
+    /* ── FAVORİLER ── */
+    .fav-item { display:flex; gap:10px; align-items:center; padding:10px 0; border-bottom:1px solid var(--mist); }
+    .fav-item:last-of-type { border-bottom:none; }
+    .fav-thumb { width:48px; height:48px; border-radius:10px; background:var(--mist); display:flex; align-items:center; justify-content:center; font-size:22px; overflow:hidden; flex-shrink:0; }
+    .fav-thumb img { width:100%; height:100%; object-fit:cover; border-radius:10px; }
+    .fav-info { flex:1; }
+    .fav-name { font-size:13px; font-weight:500; color:var(--plum); margin-bottom:2px; }
+    .fav-price { font-size:12px; color:var(--lavender); }
+    .fav-add { background:var(--mist); border:1px solid var(--lilac); color:var(--violet); border-radius:8px; padding:5px 12px; font-size:12px; cursor:pointer; font-family:'DM Sans',sans-serif; white-space:nowrap; transition:all 0.2s; }
+    .fav-add:hover { background:var(--violet); color:var(--white); }
+
+    /* ── TOAST ── */
+    #toast { position:fixed; bottom:28px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--plum); color:var(--lilac); padding:11px 24px; border-radius:999px; font-size:13px; opacity:0; transition:opacity 0.3s,transform 0.3s; pointer-events:none; z-index:999; white-space:nowrap; }
+    #toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+    /* ── YENİ: Sayfa başına dön ── */
+    #scrollTopBtn { position:fixed; bottom:80px; right:24px; width:46px; height:46px; border-radius:50%; background:var(--violet); color:#fff; border:none; font-size:20px; cursor:pointer; z-index:300; display:none; align-items:center; justify-content:center; box-shadow:0 4px 16px rgba(61,26,92,0.3); transition:background 0.2s,transform 0.2s; }
+    #scrollTopBtn:hover { background:var(--plum); transform:translateY(-2px); }
+    #scrollTopBtn.visible { display:flex; }
+
+    /* ── YENİ: ÜRÜN KARŞILAŞTIRMA MODAL ── */
+    .compare-bar { position:fixed; bottom:0; left:0; right:0; background:var(--plum); padding:14px 2rem; display:flex; align-items:center; gap:14px; z-index:400; transform:translateY(100%); transition:transform 0.3s; }
+    .compare-bar.show { transform:translateY(0); }
+    .compare-bar-items { display:flex; gap:10px; flex:1; }
+    .compare-slot { background:rgba(255,255,255,0.12); border:1.5px dashed rgba(255,255,255,0.3); border-radius:10px; padding:8px 14px; font-size:13px; color:rgba(255,255,255,0.6); min-width:160px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .compare-slot.filled { background:rgba(201,168,232,0.2); border-color:var(--lilac); color:#fff; }
+    .compare-slot-remove { background:none; border:none; color:var(--lilac); cursor:pointer; font-size:16px; line-height:1; }
+    .compare-go-btn { background:var(--white); color:var(--plum); border:none; border-radius:10px; padding:10px 22px; font-size:14px; font-weight:500; cursor:pointer; font-family:'DM Sans',sans-serif; transition:background 0.2s; white-space:nowrap; }
+    .compare-go-btn:hover { background:var(--mist); }
+    .compare-clear-btn { background:transparent; border:1px solid rgba(255,255,255,0.3); color:#fff; border-radius:10px; padding:10px 16px; font-size:13px; cursor:pointer; font-family:'DM Sans',sans-serif; }
+
+    /* ── KARŞILAŞTIRMA OVERLAY ── */
+    .compare-overlay { position:fixed; inset:0; background:rgba(20,8,32,0.92); display:none; align-items:flex-start; justify-content:center; z-index:1000; padding:2rem; overflow-y:auto; }
+    .compare-overlay.show { display:flex; }
+    .compare-modal { background:var(--white); border-radius:20px; width:100%; max-width:740px; overflow:hidden; margin:auto; }
+    .compare-modal-header { background:var(--plum); padding:18px 24px; display:flex; align-items:center; justify-content:space-between; }
+    .compare-modal-header h2 { font-family:'Playfair Display',serif; color:#fff; font-size:18px; }
+    .compare-close { background:rgba(255,255,255,0.15); border:none; color:#fff; width:36px; height:36px; border-radius:50%; font-size:18px; cursor:pointer; }
+    .compare-table { width:100%; border-collapse:collapse; font-size:14px; }
+    .compare-table th { background:var(--mist); padding:14px 18px; text-align:left; font-weight:500; color:var(--plum); font-family:'DM Sans',sans-serif; }
+    .compare-table th:first-child { width:140px; }
+    .compare-table td { padding:12px 18px; border-bottom:1px solid var(--mist); color:var(--text); vertical-align:middle; }
+    .compare-table tr:last-child td { border-bottom:none; }
+    .compare-table .label-cell { color:var(--muted); font-size:13px; }
+    .compare-table .highlight { color:var(--violet); font-weight:500; }
+    .compare-img-cell img { width:90px; height:90px; object-fit:cover; border-radius:10px; }
+    .compare-add-btn { background:var(--plum); color:#fff; border:none; border-radius:8px; padding:8px 16px; font-size:13px; cursor:pointer; font-family:'DM Sans',sans-serif; }
+
+    /* ── LIGHTBOX ── */
+    .lightbox-overlay { position:fixed; inset:0; background:rgba(20,8,32,0.92); display:none; align-items:center; justify-content:center; gap:18px; z-index:1000; padding:2rem; }
+    .lightbox-overlay.show { display:flex; }
+    .lightbox-content { max-width:480px; width:100%; background:var(--white); border-radius:18px; overflow:hidden; text-align:center; }
+    .lightbox-content img { width:100%; max-height:65vh; object-fit:contain; background:var(--mist); display:block; }
+    .lightbox-caption { padding:14px 18px; }
+    .lightbox-caption .lb-name { font-family:'Playfair Display',serif; color:var(--plum); font-size:16px; margin-bottom:4px; }
+    .lightbox-caption .lb-price { color:var(--violet); font-size:14px; font-weight:500; }
+    .lightbox-close { position:absolute; top:20px; right:24px; width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.15); border:1.5px solid rgba(255,255,255,0.3); color:#fff; font-size:18px; cursor:pointer; transition:background 0.2s; }
+    .lightbox-close:hover { background:rgba(255,255,255,0.3); }
+    .lightbox-nav { background:rgba(255,255,255,0.15); border:1.5px solid rgba(255,255,255,0.3); color:#fff; width:48px; height:48px; border-radius:50%; font-size:24px; cursor:pointer; flex-shrink:0; transition:background 0.2s; }
+    .lightbox-nav:hover { background:rgba(255,255,255,0.3); }
+
+    /* ── FOOTER ── */
+    footer { background:var(--plum); color:rgba(255,255,255,0.6); text-align:center; padding:1.5rem 2rem; font-size:13px; margin-top:3rem; }
+    footer strong { color:var(--lilac); }
+
+    /* ════════ DARK MODE ════════ */
+    :root {
+      --night-bg:#140820; --night-surface:#1F1130; --night-surface-2:#2A1640;
+      --night-border:#3B2456; --night-text:#F2EAFB; --night-muted:#B49BCB; --night-violet:#D2A8F2;
+    }
+    body.dark-mode { background:var(--night-bg); }
+    body.dark-mode .filter-bar { background:var(--night-surface); border-bottom-color:var(--night-border); }
+    body.dark-mode .filter-label { color:var(--night-muted); }
+    body.dark-mode .f-btn { color:var(--lilac); }
+    body.dark-mode .f-btn:hover { background:var(--night-surface-2); }
+    body.dark-mode #searchInput { background:var(--night-surface); border-color:var(--night-border); color:var(--night-text); }
+    body.dark-mode #searchInput::placeholder { color:var(--night-muted); }
+    body.dark-mode .section-title { color:var(--night-text); }
+    body.dark-mode .section-title span { color:var(--night-muted); }
+    body.dark-mode .product-card { background:var(--night-surface); border-color:var(--night-border); }
+    body.dark-mode .product-img { background:var(--night-surface-2); }
+    body.dark-mode .product-name { color:var(--night-text); }
+    body.dark-mode .price-now { color:var(--night-violet); }
+    body.dark-mode .price-old { color:#6b5d7e; }
+    body.dark-mode .fav-btn { background:var(--night-surface); border-color:var(--night-border); }
+    body.dark-mode .fav-btn.active { background:rgba(233,30,99,0.18); border-color:#e91e63; }
+    body.dark-mode .add-btn.in-cart { background:var(--night-surface-2); border-color:var(--night-border); color:var(--lilac); }
+    body.dark-mode .add-btn.disabled,body.dark-mode .add-btn:disabled { background:var(--night-surface-2); color:var(--night-muted); }
+    body.dark-mode .side-panel { background:var(--night-surface); border-left-color:var(--night-border); }
+    body.dark-mode .panel-title { color:var(--night-text); }
+    body.dark-mode .panel-badge { background:var(--night-surface-2); color:var(--lilac); }
+    body.dark-mode .tabs { border-bottom-color:var(--night-border); }
+    body.dark-mode .tab { color:var(--night-muted); }
+    body.dark-mode .tab.active { color:var(--night-text); border-bottom-color:var(--lilac); }
+    body.dark-mode .cart-item,body.dark-mode .fav-item { border-bottom-color:var(--night-border); }
+    body.dark-mode .ci-thumb,body.dark-mode .fav-thumb { background:var(--night-surface-2); }
+    body.dark-mode .ci-name,.dark-mode .fav-name { color:var(--night-text); }
+    body.dark-mode .ci-price,body.dark-mode .fav-price { color:var(--lavender); }
+    body.dark-mode .qty-btn { color:var(--lilac); }
+    body.dark-mode .qty-num { color:var(--night-text); }
+    body.dark-mode .ci-subtotal { color:var(--night-text); }
+    body.dark-mode .fav-add { background:var(--night-surface-2); color:var(--lilac); }
+    body.dark-mode .empty-state { color:var(--night-muted); }
+    body.dark-mode .cart-summary { border-top-color:var(--night-border); }
+    body.dark-mode .summary-row { color:var(--night-muted); }
+    body.dark-mode .summary-total { color:var(--night-text); }
+    body.dark-mode .coupon-input { background:var(--night-surface); border-color:var(--night-border); color:var(--night-text); }
+    body.dark-mode .coupon-active-badge { background:rgba(46,125,50,0.2); }
+    body.dark-mode .compare-modal { background:var(--night-surface); }
+    body.dark-mode .compare-table th { background:var(--night-surface-2); color:var(--night-text); }
+    body.dark-mode .compare-table td { color:var(--night-text); border-bottom-color:var(--night-border); }
+    body.dark-mode .compare-table .label-cell { color:var(--night-muted); }
+    body.dark-mode .lightbox-content { background:var(--night-surface); }
+    body.dark-mode .lightbox-content img { background:var(--night-surface-2); }
+    body.dark-mode .lightbox-caption .lb-name { color:var(--night-text); }
+    body.dark-mode .lightbox-caption .lb-price { color:var(--night-violet); }
+    body.dark-mode .filter-select { background:var(--night-surface); border-color:var(--night-border); color:var(--lilac); }
+    body.dark-mode .price-filter { color:var(--night-muted); }
+    body.dark-mode .price-filter .price-val { color:var(--lilac); }
+    body.dark-mode .stock-note.low { color:#E8A33D; }
+    body.dark-mode .stock-note.out { color:#E07A6C; }
+
+    /* ── MOBİL ── */
+    @media (max-width:900px) { .layout { grid-template-columns:1fr; } .side-panel { border-left:none; border-top:1px solid var(--mist); } }
+    @media (max-width:480px) { .product-grid { grid-template-columns:repeat(2,1fr); gap:12px; } .products-area { padding:1rem; } header { padding:0 1rem; } .logo { font-size:20px; } .lightbox-nav { width:38px; height:38px; font-size:20px; } .lightbox-overlay { gap:8px; padding:1rem; } }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Zey<span>Bags</span></div>
+  <div class="header-actions">
+    <button class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Gece/Gündüz Modu">
+      <span id="themeIcon">🌙</span><span id="themeText">Gece Modu</span>
+    </button>
+    <button class="icon-btn" onclick="switchTab('favs')">
+      ♡ Favoriler <span class="count" id="favCount">0</span>
+    </button>
+    <button class="icon-btn" onclick="switchTab('cart')">
+      🛍 Sepet <span class="count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow">Yeni Sezon Koleksiyonu</p>
+  <h1>Her Tarza<br><em>Mükemmel</em> Çanta</h1>
+  <p>ZeyBags ile tarzını tamamla</p>
+  <button class="hero-btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+    Koleksiyonu Keşfet ↓
+  </button>
+</div>
+
+<!-- ARAMA -->
+<div class="filter-bar">
+  <input type="text" id="searchInput" placeholder="Çanta ara..." onkeyup="searchProducts()" />
+  <button class="f-btn active">Ara</button>
+</div>
+
+<!-- KATEGORİ FİLTRE -->
+<div class="filter-bar">
+  <span class="filter-label">Filtre:</span>
+  <button class="f-btn active" onclick="doFilter(this,'tümü')">Tümü</button>
+  <button class="f-btn" onclick="doFilter(this,'omuz')">Omuz Çantası</button>
+  <button class="f-btn" onclick="doFilter(this,'sırt')">Sırt Çantası</button>
+  <button class="f-btn" onclick="doFilter(this,'el')">El Çantası</button>
+  <button class="f-btn" onclick="doFilter(this,'clutch')">Clutch</button>
+  <button class="f-btn" onclick="doFilter(this,'tote')">Tote Bag</button>
+  <button class="f-btn" onclick="doFilter(this,'valiz')">Valiz</button>
+  <button class="f-btn" onclick="doFilter(this,'baget')">Baget Çanta</button>
+  <button class="f-btn" onclick="doFilter(this,'bel')">Bel Çantası</button>
+  <button class="f-btn" onclick="doFilter(this,'cüzdan')">Cüzdan</button>
+</div>
+
+<!-- SIRALAMA -->
+<div class="filter-bar">
+  <span class="filter-label">Sırala &amp; Filtrele:</span>
+  <select class="filter-select" id="sortSelect" onchange="renderProducts()">
+    <option value="onerilen">Sırala: Önerilen</option>
+    <option value="fiyat-artan">Fiyat: Düşükten Yükseğe</option>
+    <option value="fiyat-azalan">Fiyat: Yüksekten Düşüğe</option>
+    <option value="indirim">En Çok İndirimli</option>
+    <option value="puan">En Yüksek Puanlı</option>
+  </select>
+  <select class="filter-select" id="colorFilter" onchange="renderProducts()">
+    <option value="tümü">Tüm Renkler</option>
+  </select>
+  <div class="price-filter">
+    <span>Maks. Fiyat:</span>
+    <input type="range" id="priceRange" min="400" max="5200" step="50" value="5200" oninput="updatePriceLabel(); renderProducts();">
+    <span class="price-val" id="priceRangeLabel">₺5.200 ve altı</span>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+  <div class="products-area" id="products">
+    <div class="section-title">Koleksiyon <span id="productCount"></span></div>
+    <div class="product-grid" id="productGrid"></div>
+  </div>
+
+  <!-- YAN PANEL -->
+  <div class="side-panel">
+    <div>
+      <div class="tabs">
+        <button class="tab active" id="tab-cart" onclick="switchTab('cart')">🛍 Sepetim</button>
+        <button class="tab" id="tab-favs" onclick="switchTab('favs')">♡ Favorilerim</button>
+      </div>
+
+      <!-- SEPET -->
+      <div class="tab-panel active" id="panel-cart">
+        <div id="cartItems">
+          <div class="empty-state"><div class="empty-icon">🛍</div><p>Sepetiniz boş.<br>Beğendiğiniz çantayı ekleyin!</p></div>
+        </div>
+        <div id="cartSummary" style="display:none" class="cart-summary">
+          <!-- Kupon alanı -->
+          <div class="coupon-area">
+            <div id="couponActiveWrap" style="display:none">
+              <div class="coupon-active-badge">
+                <span id="couponActiveName"></span>
+                <button class="coupon-remove" onclick="removeCoupon()" title="Kuponu kaldır">✕</button>
+              </div>
+            </div>
+            <div id="couponInputWrap" class="coupon-row">
+              <input class="coupon-input" id="couponInput" type="text" placeholder="Kupon kodu girin..." />
+              <button class="coupon-apply-btn" onclick="applyCoupon()">Uygula</button>
+            </div>
+            <div class="coupon-msg" id="couponMsg"></div>
+          </div>
+          <div class="summary-row"><span>Ara toplam</span><span id="subtotalVal">₺0</span></div>
+          <div class="summary-row discount" id="discountRow" style="display:none"><span id="discountLabel">İndirim</span><span id="discountVal"></span></div>
+          <div class="summary-row"><span>Kargo</span><span id="cargoVal">₺0</span></div>
+          <div class="summary-total"><span>Toplam</span><span id="totalVal">₺0</span></div>
+          <button class="checkout-btn" onclick="checkout()">Satın Al →</button>
+        </div>
+      </div>
+
+      <!-- FAVORİLER -->
+      <div class="tab-panel" id="panel-favs">
+        <div id="favItems">
+          <div class="empty-state"><div class="empty-icon">♡</div><p>Henüz favori eklemediniz.<br>Kalp ikonuna tıklayın!</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>ZeyBags</strong> &copy; 2025 — Tüm hakları saklıdır.
+</footer>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- Sayfa başına dön butonu -->
+<button id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Başa dön">↑</button>
+
+<!-- KARŞILAŞTIRMA BAR -->
+<div class="compare-bar" id="compareBar">
+  <span style="color:#fff;font-size:13px;white-space:nowrap;font-weight:500;">⚖️ Karşılaştır:</span>
+  <div class="compare-bar-items">
+    <div class="compare-slot" id="cSlot0"><span id="cSlotName0">Ürün seçin...</span></div>
+    <div class="compare-slot" id="cSlot1"><span id="cSlotName1">Ürün seçin...</span></div>
+  </div>
+  <button class="compare-go-btn" onclick="openCompare()">Karşılaştır →</button>
+  <button class="compare-clear-btn" onclick="clearCompare()">Temizle</button>
+</div>
+
+<!-- KARŞILAŞTIRMA MODAL -->
+<div class="compare-overlay" id="compareOverlay" onclick="if(event.target===this) closeCompare()">
+  <div class="compare-modal">
+    <div class="compare-modal-header">
+      <h2>Ürün Karşılaştırma</h2>
+      <button class="compare-close" onclick="closeCompare()">✕</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="compare-table" id="compareTable"></table>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox-overlay" onclick="if(event.target===this) closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <button class="lightbox-nav" onclick="lightboxNav(-1)">‹</button>
+  <div class="lightbox-content">
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-caption">
+      <div class="lb-name" id="lightboxName"></div>
+      <div class="lb-price" id="lightboxPrice"></div>
+    </div>
+  </div>
+  <button class="lightbox-nav" onclick="lightboxNav(1)">›</button>
+</div>
+
+<script>
+/* ════════════════════════════════════════
+   ÜRÜN VERİSİ
+════════════════════════════════════════ */
+var products = [
+  { id:1,  name:'Deri Omuz Çantası',               cat:'omuz',   price:1290, old:1590, img:'Gemini_Generated_Image_eexypeexypeexype.png',     color:'Siyah',      rating:4.7, reviews:184, stock:9  },
+  { id:2,  name:'Bej Omuz Çantası',                cat:'omuz',   price:890,  old:null, img:'Gemini_Generated_Image_nmzlq6nmzlq6nmzl.png',     color:'Bej',        rating:4.4, reviews:76,  stock:14 },
+  { id:3,  name:'Zincir Askılı Omuz Çantası',      cat:'omuz',   price:1150, old:1400, img:'Gemini_Generated_Image_bvahmlbvahmlbvah.png',     color:'Mor',        rating:4.6, reviews:132, stock:3  },
+  { id:4,  name:'Sırt Çantası',                    cat:'sırt',   price:1450, old:null, img:'Gemini_Generated_Image_o0x6heo0x6heo0x6 (1).png', color:'Lacivert',   rating:4.5, reviews:58,  stock:6  },
+  { id:5,  name:'Mini Amblemli Sırt Çantası',      cat:'sırt',   price:990,  old:1200, img:'Gemini_Generated_Image_382uwf382uwf382u.png',     color:'Vizon',      rating:4.2, reviews:41,  stock:0  },
+  { id:6,  name:'Deri Sırt Çantası',               cat:'sırt',   price:1750, old:null, img:'Gemini_Generated_Image_pghdftpghdftpghd.png',     color:'Kahve',      rating:4.8, reviews:97,  stock:11 },
+  { id:7,  name:'Kare El Çantası',                 cat:'el',     price:780,  old:950,  img:'Gemini_Generated_Image_8r3psu8r3psu8r3p.png',     color:'Krem',       rating:4.3, reviews:63,  stock:5  },
+  { id:8,  name:'Rugan El Çantası',                cat:'el',     price:1050, old:null, img:'Gemini_Generated_Image_7j9lpu7j9lpu7j9l.png',     color:'Bordo',      rating:4.1, reviews:29,  stock:17 },
+  { id:9,  name:'Altın Tokalı El Çantası',         cat:'el',     price:1380, old:1600, img:'Gemini_Generated_Image_ixp7ebixp7ebixp7.png',     color:'Siyah',      rating:4.6, reviews:144, stock:2  },
+  { id:10, name:'Saten Clutch',                    cat:'clutch', price:650,  old:null, img:'Gemini_Generated_Image_i4sz9oi4sz9oi4sz.png',     color:'Gold',       rating:4.0, reviews:22,  stock:20 },
+  { id:11, name:'Taşlı Gece Clutch',               cat:'clutch', price:850,  old:980,  img:'Gemini_Generated_Image_mhpdcvmhpdcvmhpd.png',     color:'Gümüş',      rating:4.7, reviews:88,  stock:4  },
+  { id:12, name:'Mini Deri Clutch',                cat:'clutch', price:720,  old:null, img:'Gemini_Generated_Image_hj5bp6hj5bp6hj5b.png',     color:'Nude',       rating:3.9, reviews:16,  stock:0  },
+  { id:13, name:'Canvas Tote Bag',                 cat:'tote',   price:490,  old:null, img:'Gemini_Generated_Image_7wxigx7wxigx7wxi.png',     color:'Ekru',       rating:4.4, reviews:211, stock:35 },
+  { id:14, name:'Büyük Deri Tote',                 cat:'tote',   price:1190, old:1450, img:'Gemini_Generated_Image_nnbavlnnbavlnnba.png',     color:'Siyah',      rating:4.6, reviews:99,  stock:7  },
+  { id:15, name:'Hasır Tote Bag',                  cat:'tote',   price:580,  old:null, img:'Gemini_Generated_Image_cjwiizcjwiizcjwi.png',     color:'Doğal',      rating:4.3, reviews:54,  stock:12 },
+  { id:16, name:'Orta Boy Valiz',                  cat:'valiz',  price:1400, old:1690, img:'Gemini_Generated_Image_8b4z0h8b4z0h8b4z.png',     color:'Lacivert',   rating:4.5, reviews:67,  stock:5  },
+  { id:17, name:'Büyük Boy Desenli Valiz',         cat:'valiz',  price:2890, old:null, img:'Gemini_Generated_Image_x8cq7cx8cq7cx8cq.png',     color:'Siyah',      rating:4.7, reviews:39,  stock:3  },
+  { id:18, name:'Valiz Takımı (3\'lü)',            cat:'valiz',  price:5150, old:6400, img:'Gemini_Generated_Image_qltcq5qltcq5qltc.png',     color:'Mor',        rating:4.9, reviews:28,  stock:2  },
+  { id:19, name:'Simli Baget Çanta',               cat:'baget',  price:650,  old:null, img:'Gemini_Generated_Image_nrbt8tnrbt8tnrbt.png',     color:'Kahverengi', rating:3.8, reviews:19,  stock:9  },
+  { id:20, name:'Fermuar Detaylı Baget Çanta',     cat:'baget',  price:990,  old:null, img:'Gemini_Generated_Image_lvc2aslvc2aslvc2.png',     color:'Siyah',      rating:4.2, reviews:33,  stock:6  },
+  { id:21, name:'Mini Baget Çanta',                cat:'baget',  price:750,  old:1200, img:'Gemini_Generated_Image_5x433h5x433h5x43.png',     color:'Bordo',      rating:4.5, reviews:71,  stock:1  },
+  { id:22, name:'Bel Çantası',                     cat:'bel',    price:450,  old:null, img:'Gemini_Generated_Image_4zf6rm4zf6rm4zf6.png',     color:'Siyah',      rating:4.0, reviews:48,  stock:25 },
+  { id:23, name:'Spor Bel Çantası',                cat:'bel',    price:900,  old:null, img:'Gemini_Generated_Image_7am3jq7am3jq7am3.png',     color:'Desenli',    rating:4.3, reviews:36,  stock:8  },
+  { id:24, name:'Taşlı Bel Çantası',               cat:'bel',    price:1750, old:2000, img:'Gemini_Generated_Image_eewb91eewb91eewb.png',     color:'Bej',        rating:4.6, reviews:52,  stock:0  },
+  { id:25, name:'Deri Fermuarlı Cüzdan',           cat:'cüzdan', price:1450, old:1900, img:'Gemini_Generated_Image_olyeosolyeosolye.png',     color:'Siyah',      rating:4.7, reviews:120, stock:10 },
+  { id:26, name:'Küçük Cüzdan',                    cat:'cüzdan', price:1900, old:null, img:'Gemini_Generated_Image_xsr4smxsr4smxsr4.png',     color:'Bej',        rating:4.1, reviews:24,  stock:14 },
+  { id:27, name:'Bordo Cüzdan',                    cat:'cüzdan', price:1850, old:2000, img:'Gemini_Generated_Image_v98bn2v98bn2v98b.png',     color:'Bordo',      rating:4.4, reviews:61,  stock:4  },
+];
+
+/* ════════════════════════════════════════
+   KUPON KODLARI
+════════════════════════════════════════ */
+var COUPONS = {
+  'ZEYBAGS10': { label:'%10 İndirim (ZEYBAGS10)', pct:10 },
+  'YAZ25':     { label:'%25 İndirim (YAZ25)',     pct:25 },
+  'HOSGELDİN': { label:'%15 İndirim (HOSGELDİN)', pct:15 },
+  'INDIRIM50': { label:'%50 İndirim (INDIRIM50)', pct:50 },
+};
+
+/* ════════════════════════════════════════
+   DURUM DEĞİŞKENLERİ
+════════════════════════════════════════ */
+var cart = {};
+var favs = {};
+var currentFilter = 'tümü';
+var isDarkMode    = false;
+var CARGO_THRESHOLD = 1500;
+var activeCoupon  = null;  // { code, label, pct }
+var compareList   = [];    // max 2 ürün id
+
+/* ════════════════════════════════════════
+   localStorage YÜKLEME
+════════════════════════════════════════ */
+function loadStorage() {
+  try {
+    var dm = localStorage.getItem('zb_darkMode');
+    if (dm === 'true') { isDarkMode = true; document.body.classList.add('dark-mode'); document.getElementById('themeIcon').textContent='☀️'; document.getElementById('themeText').textContent='Gündüz Modu'; }
+
+    var sc = localStorage.getItem('zb_cart');
+    if (sc) cart = JSON.parse(sc);
+
+    var sf = localStorage.getItem('zb_favs');
+    if (sf) favs = JSON.parse(sf);
+
+    var scp = localStorage.getItem('zb_coupon');
+    if (scp) activeCoupon = JSON.parse(scp);
+  } catch(e) {}
+}
+
+function saveCart()   { try { localStorage.setItem('zb_cart',   JSON.stringify(cart));   } catch(e){} }
+function saveFavs()   { try { localStorage.setItem('zb_favs',   JSON.stringify(favs));   } catch(e){} }
+function saveCoupon() { try { localStorage.setItem('zb_coupon', activeCoupon ? JSON.stringify(activeCoupon) : ''); } catch(e){} }
+
+/* ════════════════════════════════════════
+   FİLTRE / SIRALAMA
+════════════════════════════════════════ */
+function getVisibleList() {
+  var searchText = document.getElementById('searchInput').value.toLowerCase();
+  var colorSel   = document.getElementById('colorFilter').value;
+  var maxPrice   = Number(document.getElementById('priceRange').value);
+  var sortMode   = document.getElementById('sortSelect').value;
+  var list = products.filter(function(p) {
+    return (currentFilter === 'tümü' || p.cat === currentFilter)
+      && p.name.toLowerCase().includes(searchText)
+      && (colorSel === 'tümü' || p.color === colorSel)
+      && p.price <= maxPrice;
+  });
+  return sortList(list, sortMode);
+}
+
+function sortList(list, mode) {
+  var copy = list.slice();
+  if      (mode === 'fiyat-artan')  copy.sort(function(a,b){ return a.price - b.price; });
+  else if (mode === 'fiyat-azalan') copy.sort(function(a,b){ return b.price - a.price; });
+  else if (mode === 'indirim')      copy.sort(function(a,b){ return (b.old?(1-b.price/b.old):0) - (a.old?(1-a.price/a.old):0); });
+  else if (mode === 'puan')         copy.sort(function(a,b){ return b.rating - a.rating; });
+  return copy;
+}
+
+function populateColorFilter() {
+  var sel = document.getElementById('colorFilter');
+  var colors = [];
+  products.forEach(function(p){ if(colors.indexOf(p.color)===-1) colors.push(p.color); });
+  colors.sort(function(a,b){ return a.localeCompare(b,'tr'); });
+  colors.forEach(function(c){ var o=document.createElement('option'); o.value=c; o.textContent=c; sel.appendChild(o); });
+}
+
+function updatePriceLabel() {
+  var v = document.getElementById('priceRange').value;
+  document.getElementById('priceRangeLabel').textContent = '₺' + Number(v).toLocaleString('tr-TR') + ' ve altı';
+}
+
+/* ════════════════════════════════════════
+   RENDER ÜRÜNLER
+════════════════════════════════════════ */
+function renderStars(r) {
+  var f=Math.round(r), s='';
+  for(var i=1;i<=5;i++) s += (i<=f)?'★':'☆';
+  return s;
+}
+
+function renderProducts() {
+  var list = getVisibleList();
+  document.getElementById('productCount').textContent = list.length + ' ürün';
+  document.getElementById('productGrid').innerHTML = list.map(function(p) {
+    var disc = p.old ? Math.round((1-p.price/p.old)*100) : 0;
+    var inC  = !!cart[p.id];
+    var inF  = !!favs[p.id];
+    var inCmp= compareList.indexOf(p.id) !== -1;
+    var out  = p.stock === 0;
+    var imgHtml = p.img
+      ? '<img src="' + p.img + '" alt="' + p.name + '" />'
+      : '<div class="no-img"><div class="bag-icon">👜</div><p>Görsel ekleyin</p></div>';
+    var stockHtml = out
+      ? '<div class="stock-note out">⛔ Stokta Yok</div>'
+      : (p.stock<=5 ? '<div class="stock-note low">⚠ Son '+p.stock+' adet kaldı!</div>' : '');
+    var addCls = 'add-btn' + (out?' disabled':(inC?' in-cart':''));
+    var addLbl = out ? 'Stokta Yok' : (inC ? '✓ Sepette' : '+ Sepete Ekle');
+    return '<div class="product-card' + (inCmp?' compare-selected':'') + '" id="card'+p.id+'">'
+      + (disc ? '<span class="badge-discount">-%'+disc+'</span>' : '')
+      + '<button class="fav-btn '+(inF?'active':'')+'" onclick="toggleFav('+p.id+')">'+(inF?'♥':'♡')+'</button>'
+      + '<div class="product-img" onclick="openLightbox('+p.id+')">' + imgHtml
+      + '<button class="zoom-btn" onclick="event.stopPropagation();openLightbox('+p.id+')">🔍</button>'
+      + '</div>'
+      + '<button class="compare-btn'+(inCmp?' active':'')+'" onclick="toggleCompare('+p.id+',event)">'+(inCmp?'✓ Seçildi':'⚖ Karşılaştır')+'</button>'
+      + '<div class="product-body">'
+      + '<div class="product-cat">'+catLabel(p.cat)+' · '+p.color+'</div>'
+      + '<div class="product-rating"><span class="stars">'+renderStars(p.rating)+'</span><span class="rating-num">'+p.rating.toFixed(1)+'</span><span class="rating-count">('+p.reviews+')</span></div>'
+      + '<div class="product-name">'+p.name+'</div>'
+      + '<div class="price-row"><span class="price-now">₺'+p.price.toLocaleString('tr-TR')+'</span>'+(p.old?'<span class="price-old">₺'+p.old.toLocaleString('tr-TR')+'</span>':'')+'</div>'
+      + stockHtml
+      + '<button class="'+addCls+'"'+(out?' disabled':'')+' onclick="addToCart('+p.id+')">'+addLbl+'</button>'
+      + '</div></div>';
+  }).join('');
+}
+
+function catLabel(c) {
+  var m={omuz:'Omuz Çantası',sırt:'Sırt Çantası',el:'El Çantası',clutch:'Clutch',tote:'Tote Bag',valiz:'Valiz',baget:'Baget Çanta',bel:'Bel Çantası',cüzdan:'Cüzdan'};
+  return m[c]||c;
+}
+
+function doFilter(el, cat) {
+  currentFilter = cat;
+  document.querySelectorAll('.f-btn').forEach(function(b){ b.classList.remove('active'); });
+  el.classList.add('active');
+  renderProducts();
+}
+
+function searchProducts() { renderProducts(); }
+
+/* ════════════════════════════════════════
+   SEPET
+════════════════════════════════════════ */
+function addToCart(id) {
+  var p = products.find(function(x){ return x.id===id; });
+  if (p.stock===0) { toast(p.name+' şu an stokta yok 😔'); return; }
+  if (cart[id]) {
+    if (cart[id].qty >= p.stock) { toast('Stokta sadece '+p.stock+' adet var'); return; }
+    cart[id].qty++;
+  } else {
+    cart[id] = { name:p.name, price:p.price, qty:1, img:p.img };
+  }
+  saveCart();
+  renderProducts();
+  renderCart();
+  toast(p.name+' sepete eklendi 🛍');
+}
+
+function changeQty(id, d) {
+  if (!cart[id]) return;
+  if (d > 0) {
+    var p = products.find(function(x){ return x.id===id; });
+    if (p && cart[id].qty >= p.stock) { toast('Stokta sadece '+p.stock+' adet var'); return; }
+  }
+  cart[id].qty += d;
+  if (cart[id].qty <= 0) delete cart[id];
+  saveCart();
+  renderProducts();
+  renderCart();
+}
+
+function renderCart() {
+  var keys  = Object.keys(cart);
+  var subtotal = keys.reduce(function(s,k){ return s+cart[k].price*cart[k].qty; }, 0);
+  var count = keys.reduce(function(s,k){ return s+cart[k].qty; }, 0);
+  document.getElementById('cartCount').textContent = count;
+
+  var el    = document.getElementById('cartItems');
+  var sumEl = document.getElementById('cartSummary');
+
+  if (!keys.length) {
+    el.innerHTML='<div class="empty-state"><div class="empty-icon">🛍</div><p>Sepetiniz boş.<br>Beğendiğiniz çantayı ekleyin!</p></div>';
+    sumEl.style.display='none';
+    return;
+  }
+
+  el.innerHTML = keys.map(function(k){
+    var it=cart[k];
+    var th=it.img?'<img src="'+it.img+'" alt="'+it.name+'" />':'👜';
+    return '<div class="cart-item">'
+      +'<div class="ci-thumb">'+th+'</div>'
+      +'<div class="ci-info"><div class="ci-name">'+it.name+'</div><div class="ci-price">₺'+it.price.toLocaleString('tr-TR')+'</div></div>'
+      +'<div class="ci-qty"><button class="qty-btn" onclick="changeQty('+k+',-1)">−</button><span class="qty-num">'+it.qty+'</span><button class="qty-btn" onclick="changeQty('+k+',1)">+</button></div>'
+      +'<div class="ci-subtotal">₺'+(it.price*it.qty).toLocaleString('tr-TR')+'</div>'
+      +'</div>';
+  }).join('');
+
+  var discount = activeCoupon ? Math.round(subtotal * activeCoupon.pct / 100) : 0;
+  var afterDiscount = subtotal - discount;
+  var cargo = afterDiscount >= CARGO_THRESHOLD ? 0 : 99;
+  var total = afterDiscount + cargo;
+
+  document.getElementById('subtotalVal').textContent = '₺'+subtotal.toLocaleString('tr-TR');
+  var discRow = document.getElementById('discountRow');
+  if (discount > 0) {
+    discRow.style.display='flex';
+    document.getElementById('discountLabel').textContent = activeCoupon.label;
+    document.getElementById('discountVal').textContent = '-₺'+discount.toLocaleString('tr-TR');
+  } else {
+    discRow.style.display='none';
+  }
+  document.getElementById('cargoVal').textContent = cargo===0?'Ücretsiz 🎉':'₺99';
+  document.getElementById('totalVal').textContent  = '₺'+total.toLocaleString('tr-TR');
+  sumEl.style.display='block';
+
+  // Kupon UI
+  renderCouponUI();
+}
+
+/* ════════════════════════════════════════
+   KUPON SİSTEMİ
+════════════════════════════════════════ */
+function applyCoupon() {
+  var code = document.getElementById('couponInput').value.trim().toUpperCase();
+  var msgEl = document.getElementById('couponMsg');
+  if (!code) { msgEl.className='coupon-msg err'; msgEl.textContent='Lütfen bir kod girin.'; return; }
+  if (COUPONS[code]) {
+    activeCoupon = { code:code, label:COUPONS[code].label, pct:COUPONS[code].pct };
+    saveCoupon();
+    msgEl.className=''; msgEl.textContent='';
+    renderCart();
+    toast('Kupon uygulandı! '+COUPONS[code].label+' 🎉');
+  } else {
+    msgEl.className='coupon-msg err'; msgEl.textContent='Geçersiz kupon kodu.';
+  }
+}
+
+function removeCoupon() {
+  activeCoupon = null;
+  saveCoupon();
+  document.getElementById('couponInput').value='';
+  document.getElementById('couponMsg').textContent='';
+  renderCart();
+  toast('Kupon kaldırıldı.');
+}
+
+function renderCouponUI() {
+  var activeWrap = document.getElementById('couponActiveWrap');
+  var inputWrap  = document.getElementById('couponInputWrap');
+  if (activeCoupon) {
+    activeWrap.style.display='block';
+    document.getElementById('couponActiveName').textContent = activeCoupon.label;
+    inputWrap.style.display='none';
+  } else {
+    activeWrap.style.display='none';
+    inputWrap.style.display='flex';
+  }
+}
+
+/* ════════════════════════════════════════
+   FAVORİLER
+════════════════════════════════════════ */
+function toggleFav(id) {
+  var p = products.find(function(x){ return x.id===id; });
+  if (favs[id]) { delete favs[id]; toast(p.name+' favorilerden çıkarıldı'); }
+  else          { favs[id]={name:p.name,price:p.price,img:p.img}; toast(p.name+' favorilere eklendi ♥'); }
+  saveFavs();
+  renderProducts();
+  renderFavs();
+}
+
+function renderFavs() {
+  var keys = Object.keys(favs);
+  document.getElementById('favCount').textContent = keys.length;
+  var el = document.getElementById('favItems');
+  if (!keys.length) { el.innerHTML='<div class="empty-state"><div class="empty-icon">♡</div><p>Henüz favori eklemediniz.<br>Kalp ikonuna tıklayın!</p></div>'; return; }
+  el.innerHTML = keys.map(function(k){
+    var it=favs[k];
+    var th=it.img?'<img src="'+it.img+'" alt="'+it.name+'" />':'👜';
+    return '<div class="fav-item">'
+      +'<div class="fav-thumb">'+th+'</div>'
+      +'<div class="fav-info"><div class="fav-name">'+it.name+'</div><div class="fav-price">₺'+it.price.toLocaleString('tr-TR')+'</div></div>'
+      +'<button class="fav-add" onclick="addToCart('+k+')">+ Sepet</button>'
+      +'</div>';
+  }).join('');
+}
+
+/* ════════════════════════════════════════
+   ÜRÜN KARŞILAŞTIRMA
+════════════════════════════════════════ */
+function toggleCompare(id, e) {
+  e && e.stopPropagation();
+  var idx = compareList.indexOf(id);
+  if (idx !== -1) {
+    compareList.splice(idx, 1);
+  } else {
+    if (compareList.length >= 2) { toast('En fazla 2 ürün karşılaştırabilirsiniz!'); return; }
+    compareList.push(id);
+  }
+  renderProducts();
+  updateCompareBar();
+}
+
+function updateCompareBar() {
+  var bar = document.getElementById('compareBar');
+  if (compareList.length === 0) { bar.classList.remove('show'); return; }
+  bar.classList.add('show');
+  for (var i = 0; i < 2; i++) {
+    var slot     = document.getElementById('cSlot'+i);
+    var nameEl   = document.getElementById('cSlotName'+i);
+    var pid      = compareList[i];
+    if (pid !== undefined) {
+      var p = products.find(function(x){ return x.id===pid; });
+      slot.classList.add('filled');
+      nameEl.textContent = p ? p.name : '—';
+    } else {
+      slot.classList.remove('filled');
+      nameEl.textContent = 'Ürün seçin...';
+    }
+  }
+}
+
+function clearCompare() {
+  compareList = [];
+  renderProducts();
+  updateCompareBar();
+}
+
+function openCompare() {
+  if (compareList.length < 2) { toast('Lütfen 2 ürün seçin!'); return; }
+  var p1 = products.find(function(x){ return x.id===compareList[0]; });
+  var p2 = products.find(function(x){ return x.id===compareList[1]; });
+  if (!p1||!p2) return;
+
+  var rows = [
+    { label:'Görsel',    fn:function(p){ return p.img?'<img src="'+p.img+'" alt="'+p.name+'" />':'👜'; }, isImg:true },
+    { label:'İsim',      fn:function(p){ return p.name; } },
+    { label:'Kategori',  fn:function(p){ return catLabel(p.cat); } },
+    { label:'Renk',      fn:function(p){ return p.color; } },
+    { label:'Fiyat',     fn:function(p){ return '₺'+p.price.toLocaleString('tr-TR'); }, highlight:true, cmp:function(a,b){ return a.price < b.price; } },
+    { label:'İndirim',   fn:function(p){ return p.old?'-%'+Math.round((1-p.price/p.old)*100):'—'; } },
+    { label:'Puan',      fn:function(p){ return renderStars(p.rating)+' '+p.rating.toFixed(1); }, highlight:true, cmp:function(a,b){ return a.rating > b.rating; } },
+    { label:'Değerlendirme', fn:function(p){ return p.reviews+' yorum'; } },
+    { label:'Stok',      fn:function(p){ return p.stock===0?'⛔ Tükendi':(p.stock<=5?'⚠ Son '+p.stock+' adet':p.stock+' adet'); }, highlight:true, cmp:function(a,b){ return a.stock > b.stock; } },
+  ];
+
+  var thead = '<thead><tr><th>Özellik</th><th>'+p1.name+'</th><th>'+p2.name+'</th></tr></thead>';
+  var tbody = '<tbody>'+rows.map(function(row){
+    var v1=row.fn(p1), v2=row.fn(p2);
+    var cls1='', cls2='';
+    if (row.cmp) {
+      if (row.cmp(p1,p2))      { cls1='highlight'; }
+      else if (row.cmp(p2,p1)) { cls2='highlight'; }
+    }
+    var td1 = row.isImg ? '<td class="compare-img-cell">'+v1+'</td>' : '<td class="'+cls1+'">'+v1+'</td>';
+    var td2 = row.isImg ? '<td class="compare-img-cell">'+v2+'</td>' : '<td class="'+cls2+'">'+v2+'</td>';
+    return '<tr><td class="label-cell">'+row.label+'</td>'+td1+td2+'</tr>';
+  }).join('')
+    +'<tr><td></td>'
+    +'<td><button class="compare-add-btn" onclick="addToCart('+p1.id+');closeCompare()">+ Sepete Ekle</button></td>'
+    +'<td><button class="compare-add-btn" onclick="addToCart('+p2.id+');closeCompare()">+ Sepete Ekle</button></td>'
+    +'</tr>'
+    +'</tbody>';
+
+  document.getElementById('compareTable').innerHTML = thead+tbody;
+  document.getElementById('compareOverlay').classList.add('show');
+}
+
+function closeCompare() {
+  document.getElementById('compareOverlay').classList.remove('show');
+}
+
+/* ════════════════════════════════════════
+   SEKME
+════════════════════════════════════════ */
+function switchTab(tab) {
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+  document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
+  document.getElementById('tab-'+tab).classList.add('active');
+  document.getElementById('panel-'+tab).classList.add('active');
+  document.querySelector('.side-panel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ════════════════════════════════════════
+   ÖDEME
+════════════════════════════════════════ */
+function checkout() {
+  if (!Object.keys(cart).length) return;
+  toast('Siparişiniz alındı! Teşekkürler 💜');
+  cart = {};
+  activeCoupon = null;
+  saveCart();
+  saveCoupon();
+  renderProducts();
+  renderCart();
+}
+
+/* ════════════════════════════════════════
+   TOAST
+════════════════════════════════════════ */
+function toast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(function(){ t.classList.remove('show'); }, 2400);
+}
+
+/* ════════════════════════════════════════
+   GECE/GÜNDÜZ MODU (localStorage kalıcı)
+════════════════════════════════════════ */
+function toggleTheme() {
+  isDarkMode = !isDarkMode;
+  document.body.classList.toggle('dark-mode', isDarkMode);
+  document.getElementById('themeIcon').textContent = isDarkMode ? '☀️' : '🌙';
+  document.getElementById('themeText').textContent = isDarkMode ? 'Gündüz Modu' : 'Gece Modu';
+  try { localStorage.setItem('zb_darkMode', isDarkMode); } catch(e){}
+  toast(isDarkMode ? 'Gece moduna geçildi 🌙' : 'Gündüz moduna geçildi ☀️');
+}
+
+/* ════════════════════════════════════════
+   LIGHTBOX
+════════════════════════════════════════ */
+var lightboxList = [], lightboxIndex = 0;
+
+function openLightbox(id) {
+  lightboxList  = getVisibleList();
+  lightboxIndex = lightboxList.findIndex(function(p){ return p.id===id; });
+  if (lightboxIndex===-1) lightboxIndex=0;
+  showLightboxItem();
+  document.getElementById('lightbox').classList.add('show');
+}
+
+function showLightboxItem() {
+  var p = lightboxList[lightboxIndex];
+  if (!p) return;
+  var img = document.getElementById('lightboxImg');
+  img.src = p.img||''; img.alt = p.name;
+  document.getElementById('lightboxName').textContent  = p.name;
+  document.getElementById('lightboxPrice').textContent = '₺'+p.price.toLocaleString('tr-TR');
+}
+
+function lightboxNav(dir) {
+  if (!lightboxList.length) return;
+  lightboxIndex = (lightboxIndex+dir+lightboxList.length) % lightboxList.length;
+  showLightboxItem();
+}
+
+function closeLightbox() { document.getElementById('lightbox').classList.remove('show'); }
+
+document.addEventListener('keydown', function(e){
+  if (document.getElementById('lightbox').classList.contains('show')) {
+    if (e.key==='Escape') closeLightbox();
+    if (e.key==='ArrowRight') lightboxNav(1);
+    if (e.key==='ArrowLeft')  lightboxNav(-1);
+  }
+  if (document.getElementById('compareOverlay').classList.contains('show') && e.key==='Escape') closeCompare();
+});
+
+/* ════════════════════════════════════════
+   SAYFA BAŞINA DÖN
+════════════════════════════════════════ */
+window.addEventListener('scroll', function(){
+  var btn = document.getElementById('scrollTopBtn');
+  if (window.scrollY > 400) btn.classList.add('visible');
+  else btn.classList.remove('visible');
+});
+
+/* ════════════════════════════════════════
+   BAŞLAT
+════════════════════════════════════════ */
+loadStorage();
+populateColorFilter();
+updatePriceLabel();
+renderProducts();
+renderCart();
+renderFavs();
+updateCompareBar();
+</script>
+</body>
+</html>
